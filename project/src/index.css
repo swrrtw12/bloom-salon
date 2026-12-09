@@ -1,0 +1,123 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-ink text-champagne font-sans antialiased;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(110, 20, 35, 0.35), transparent),
+    radial-gradient(ellipse 60% 40% at 85% 110%, rgba(212, 175, 55, 0.07), transparent);
+  background-attachment: fixed;
+}
+
+.font-script {
+  font-family: 'Pinyon Script', cursive;
+}
+
+.font-serif-display {
+  font-family: 'Cormorant Garamond', serif;
+}
+
+.font-caps {
+  font-family: 'Cormorant SC', serif;
+}
+
+/* Metallic gold text */
+.text-gold-metal {
+  background: linear-gradient(170deg, #f3e5c3 0%, #d4af37 38%, #a8813a 62%, #e8cf9a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 24px rgba(212, 175, 55, 0.25);
+}
+
+.glass-card {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.015));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(197, 168, 128, 0.28);
+}
+
+.glass-card-strong {
+  background: linear-gradient(165deg, rgba(38, 30, 28, 0.92), rgba(20, 20, 20, 0.95));
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(197, 168, 128, 0.35);
+}
+
+::selection {
+  background: rgba(110, 20, 35, 0.8);
+  color: #f3e5c3;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #141414;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(197, 168, 128, 0.35);
+  border-radius: 8px;
+}
+
+input[type='date']::-webkit-calendar-picker-indicator {
+  filter: invert(80%) sepia(40%) saturate(400%) hue-rotate(1deg);
+  cursor: pointer;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+@keyframes slow-zoom {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1.15);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.animate-slow-zoom {
+  animation: slow-zoom 24s ease-in-out infinite alternate;
+}
+
+.gold-shimmer {
+  background: linear-gradient(
+    100deg,
+    rgba(212, 175, 55, 0) 20%,
+    rgba(243, 229, 195, 0.55) 50%,
+    rgba(212, 175, 55, 0) 80%
+  );
+  background-size: 200% auto;
+  animation: shimmer 5.5s linear infinite;
+}
